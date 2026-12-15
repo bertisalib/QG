@@ -2,3 +2,18 @@
 .cartao h2 { font-size: 1rem; margin: 0 0 8px; }
 .suave { color: var(--suave); }
 .botao { display: block; width: 100%; min-height: 48px; margin-top: 8px; border: 0; border-radius: 10px; background: var(--destaque); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+label { display: block; margin-top: 10px; font-size: .9rem; }
+input, select { display: block; width: 100%; min-height: 44px; padding: 8px; border: 1px solid var(--borda); border-radius: 8px; background: var(--cartao); color: var(--texto); font: inherit; }
+.abas, .filtros, .linha { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.filtros label { flex: 1; min-width: 100px; margin: 0; }
+.aba, .mini { min-height: 44px; padding: 0 14px; border: 1px solid var(--borda); border-radius: 8px; background: var(--cartao); color: var(--texto); font: inherit; }
+.aba { flex: 1; }
+.aba.ativa { border-color: var(--destaque); color: var(--destaque); font-weight: 700; }
+.linha { margin: 8px 0 0; align-items: center; }
+.link { color: var(--destaque); padding: 8px 0; margin-right: 8px; }
+.perigo, .alerta { color: #e5484d; }
+.ok { color: var(--destaque); font-weight: 600; }
+.par { display: flex; justify-content: space-between; gap: 12px; }
+.tarefa label { display: flex; gap: 10px; align-items: center; margin: 0; font-size: 1rem; }
+.tarefa input { width: 24px; min-height: 24px; flex: none; }
+.feita { text-decoration: line-through; color: var(--suave); }
