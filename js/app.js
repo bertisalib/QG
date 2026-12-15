@@ -1,7 +1,13 @@
 import { carregar } from './dados/store.js';
 import { exportar, importar } from './dados/backup.js';
+import { dashboard } from './telas/dashboard.js';
+import { cadastro } from './telas/cadastro.js';
+import { itens } from './telas/itens.js';
+import { metas } from './telas/metas.js';
+import { tarefas } from './telas/tarefas.js';
 
 const TELAS = { inicio: 'Início', itens: 'Itens', cadastro: 'Cadastro rápido', metas: 'Metas e prazos', tarefas: 'Tarefas' };
+const DESENHO = { inicio: dashboard, itens, cadastro, metas, tarefas };
 const tela = document.getElementById('tela');
 
 function criar(tag, texto, classe) {
@@ -55,15 +61,13 @@ function mostrar() {
   tela.replaceChildren();
   try {
     const dados = carregar();
-    if (rota === 'inicio') {
-      tela.append(cartao('Projetos', dados.projetos.map(p => p.nome).join(' · ')), cartaoBackup());
-    } else {
-      tela.append(cartao(TELAS[rota], 'Em construção.'));
-    }
+    tela.append(...DESENHO[rota](dados).filter(Boolean));
+    if (rota === 'inicio') tela.append(cartaoBackup());
   } catch (e) {
     tela.append(cartao('Não foi possível ler os dados', e.message), cartaoBackup());
   }
 }
 
 addEventListener('hashchange', mostrar);
+addEventListener('qg:mudou', mostrar);
 mostrar();
