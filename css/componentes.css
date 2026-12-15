@@ -1,0 +1,4 @@
+.cartao { background: var(--cartao); border: 1px solid var(--borda); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+.cartao h2 { font-size: 1rem; margin: 0 0 8px; }
+.suave { color: var(--suave); }
+.botao { display: block; width: 100%; min-height: 48px; margin-top: 8px; border: 0; border-radius: 10px; background: var(--destaque); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
